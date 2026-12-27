@@ -9,7 +9,7 @@ marked.setOptions({
 export function renderMarkdown(text: string): string {
 	if (!text) return ''
 
-	const normalized = text.replace(/__([^_]+)__/g, '**$1**')
+	const normalized = text.replace(/__([^_]+)__/g, '**$1**').replace('](datasworn:', '](#')
 	const rendered = marked.parse(normalized) as string
 
 	return DOMPurify.sanitize(rendered)
